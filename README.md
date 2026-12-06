@@ -69,5 +69,5 @@ This lab is for offensive security practice in an isolated, self-owned environme
 *   [x] Active Directory lab built manually (DC, domain-joined client, low-priv user, Kerberoastable service account)
 *   [x] Full Kerberoasting chain (Rubeus extraction, hashcat cracking)
 *   [x] BloodHound data collection and graph exploration
-*   [ ] Resume BloodHound attack-path finding (svc-sql to Domain Admins)
-*   [ ] Explore GOAD's automated AD lab deployment
+*   [x] Resume BloodHound attack-path finding (svc-sql to Domain Admins)
+*   [x] Explore GOAD's automated AD lab deployment
