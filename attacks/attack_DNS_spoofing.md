@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 # DNS Spoofing
 
-=======
 # What is DNS Spoofing?
->>>>>>> 09d8bf987f29271f9e0fa717cd66e4cb053625fd
 DNS spoofing (or DNS cache poisoning) is a cyberattack that alters the Domain Name System (DNS) records, silently redirecting users from legitimate websites to malicious, attacker-controlled clones.
 The goal is to steal login credentials, distribute malware, or intercept sensitive data.
 
