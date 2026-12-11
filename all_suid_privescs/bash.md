@@ -1,3 +1,5 @@
+# SUID PrivEsc: bash
+
 # 1. Discovery
 **Command used to find the SUID bit:**
 ```bash
