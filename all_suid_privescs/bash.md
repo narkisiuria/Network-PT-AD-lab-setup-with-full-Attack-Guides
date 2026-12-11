@@ -2,7 +2,7 @@
 **Command used to find the SUID bit:**
 ```bash
 find / -perm -4000 2>/dev/null | grep bash
-``` and do not just give me the copy paste i need to write shit
+``` 
 
 Expected output:
 
