@@ -1,34 +1,50 @@
-# SUID PrivEsc: [Binary Name]
+# SUID PrivEsc: nmap
 
-## 🔍 1. Discovery
+# 1. Discovery
 **Command used to find the SUID bit:**
 ```bash
-find / -perm -4000 -type f 2>/dev/null | grep [binary_name]
+find / -perm -4000 2>/dev/null | grep nmap
+```
+
 Expected output:
 
-text
-/usr/bin/[binary_name]
-💥 2. Exploitation
-The exact command to get a root shell:
+```text
+/usr/bin/nmap
+```
 
-bash
-[binary_name] [arguments/flags] 
-(Example: find . -exec /bin/sh -p \; -quit)
+2. Exploitation
+the exploit command chain:
 
-🧠 3. Why it works (The "Aha!" Moment)
-(Explain the technical flaw here. Why does this command bypass security?)
+```bash
+[FILL IN THE EXPLOIT COMMAND HERE]
+```
 
-Does it spawn a shell?
+command output:
 
-Does it allow reading/writing sensitive files (like /etc/shadow or /etc/passwd)?
+NO OUTPUT! SHELL SHOULD TURN ROOT:
 
-Does it allow passing arguments to other binaries?
+```bash
+normalwww-datashell:/$ [EXPLOIT COMMAND]      <-- shell change
 
-Example: "The -p flag preserves the elevated privileges (EUID) instead of dropping them, which spawns a root shell."
+rootshell# whoami             <-- shell change
 
-🛡️ 4. Mitigation (How to fix it)
-*(How would a sysadmin secure this?)_
+root
 
-Remove the SUID bit: chmod u-s /usr/bin/[binary_name]
+rootshell#
+```
 
-Or, is this a known CVE that needs patching? (Include CVE number if applicable).
+3. Why it works
+Breaking down the command: [EXPLOIT COMMAND]
+
+nmap -> [Explain what the SUID bit allows nmap to do]
+
+[flag/argument] -> [Explain the specific feature being abused]
+
+[flag/argument] -> [Explain how this results in code execution as root]
+
+4. Mitigation (How to fix it)
+Remove the SUID bit:
+
+```bash
+chmod u-s /usr/bin/nmap
+```
