@@ -17,7 +17,10 @@ Expected output:
 
 expected output:
 ```text
-pkexec version 0.105 <-- the version is a dependency for it to work
+pkexec version 0.105 <-- the version is a dependency for it to work:
+# • First vulnerable version: 0.92
+# • Last vulnerable version: 0.120
+# • First patched version: 0.121
 ```
 
 # 2. Exploitation
