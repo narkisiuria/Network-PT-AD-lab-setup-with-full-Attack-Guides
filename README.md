@@ -1,5 +1,11 @@
 # Full MD Guides On How To Set Up A PT-AD Lab And Preform Offensive Cyber Attacks On It  
 
+![AD](https://img.shields.io/badge/Focus-Active%20Directory-blue)
+![Red Team](https://img.shields.io/badge/Category-Red%20Team%20%2F%20Pentesting-critical)
+![Platform](https://img.shields.io/badge/Platform-Windows%20Server%20%2F%20Win10%20%2F%20Kali-red)
+![Shell](https://img.shields.io/badge/Scripting-PowerShell%20%2F%20Bash-lightgrey)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 A full guide chain on how to build an isolated penetration-testing and Active Directory lab from scratch, and how to carry out real attacks against it. **PT-AD Lab** documents an entire hands-on build, from network setup to a full Kerberoasting and BloodHound attack chain, aimed at real-world offensive security training.
 
 ---
