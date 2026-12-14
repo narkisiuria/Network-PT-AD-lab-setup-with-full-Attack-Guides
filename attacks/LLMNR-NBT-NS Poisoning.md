@@ -17,12 +17,6 @@ so check:
 ```bash
 sudo ss -tulnp | grep -E '53|5355'
 ```
-
-to ensure the ports are not used by the system you need to get no output, like this:
-
-```bash
-sudo ss -tulnp | grep -E '53|5355'
-```
                                                                                                    
 Empty output = good, nothing's holding those ports. Responder can bind clean.
 
