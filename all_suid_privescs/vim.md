@@ -10,7 +10,7 @@ Expected output:
 
 ```text
 /usr/bin/vim
-```
+``` 
 
 # 2. Exploitation
 the exploit/abuse command:
