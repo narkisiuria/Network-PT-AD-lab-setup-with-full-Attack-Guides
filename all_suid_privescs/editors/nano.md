@@ -13,7 +13,7 @@ Expected output:
 ```
 
 # 2. Exploitation
-the exploit/abuse command:
+the exploit/abuse command chain:
 
 ```bash
 nano
