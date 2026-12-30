@@ -46,7 +46,7 @@ Breaking down the command chain: cp ... && echo ... && dd if=... of=/etc/passwd 
 
 + of=/etc/passwd -> Output file is the real /etc/passwd. Since dd is SUID root, it can open and overwrite the root-owned file.
 
-+ newroot::0:0:root:/root:/bin/bash -> A passwd entry with UID=0, GID=0, home /root, shell /bin/bash. The empty password field (::) means no password hash — su will not prompt for one.
++ newroot::0:0:root:/root:/bin/bash -> A passwd entry with UID=0, GID=0, home /root, shell /bin/bash. The empty password field (::) means no password hash, su will not prompt for one.
 
 + su newroot -> Switches to the forged user. Because the password field is empty, no authentication is required, and the new session runs with UID=0 → root shell.
 
